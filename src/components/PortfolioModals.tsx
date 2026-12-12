@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import {
   PERSONAL_IDENTITY,
+  PORTFOLIO_PROJECTS,
   PortfolioProject,
   validateContactForm,
   resolveAssetPath,
@@ -426,7 +427,8 @@ export function ProjectDetailModal({
           <div className="flex items-center gap-2.5">
             <LabNodeMiniIcon size={18} />
             <span className="text-[11px] tracking-[0.24em] uppercase text-white/65">
-              SELECTED WORK · {project.numberLabel} / 07 · {project.category}
+              SELECTED WORK · {project.numberLabel} /{' '}
+              {String(PORTFOLIO_PROJECTS.length).padStart(2, '0')} · {project.category}
             </span>
           </div>
 

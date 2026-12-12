@@ -52,34 +52,53 @@ test('WORKFLOW_STAGES and PORTFOLIO_PROJECTS contain all required items', () => 
   assert.deepEqual(
     PORTFOLIO_PROJECTS.map((p) => p.name),
     [
-      'SENTRA AI',
+      'ESTATEX',
       'SS INTERIORS & WALLPAPERS',
+      'TASTORA',
+      'KOSÉLI',
+      'ALPIN WRITING CO.',
       'SCAMSHIELD AI',
       'MARGINIQ',
-      'HIMALAYAN KITCHEN',
       'MYCROFT AI',
       'WEATHER APPLICATION',
     ]
   );
-  assert.equal(PORTFOLIO_PROJECTS[0].liveUrl, 'https://sentra-personal-ai.vercel.app/');
-  assert.equal(PORTFOLIO_PROJECTS[0].screenshotUrl, '/assets/aistudio/image_cdc421ed.png');
+  assert.equal(PORTFOLIO_PROJECTS[0].liveUrl, 'https://estatex-x.vercel.app/');
+  assert.equal(
+    PORTFOLIO_PROJECTS[0].screenshotUrl,
+    '/assets/aistudio/Screenshot_2026-12-10_181253_c25a2ac2.png'
+  );
   assert.equal(PORTFOLIO_PROJECTS[1].liveUrl, 'https://ss-interiors-wall-papers.vercel.app/');
   assert.equal(PORTFOLIO_PROJECTS[1].screenshotUrl, '/assets/aistudio/image_3c0ce623.png');
+  assert.equal(PORTFOLIO_PROJECTS[2].liveUrl, 'https://tastora-beta.vercel.app/');
+  assert.equal(
+    PORTFOLIO_PROJECTS[2].screenshotUrl,
+    '/assets/aistudio/Screenshot_2026-12-10_175118_c39bd58d.png'
+  );
+  assert.equal(PORTFOLIO_PROJECTS[3].liveUrl, 'https://kosell-eosin.vercel.app/');
+  assert.equal(
+    PORTFOLIO_PROJECTS[3].screenshotUrl,
+    '/assets/aistudio/Screenshot_2026-12-10_175057_933da068.png'
+  );
+  assert.equal(PORTFOLIO_PROJECTS[4].liveUrl, 'https://alpin-writer.vercel.app/');
+  assert.equal(
+    PORTFOLIO_PROJECTS[4].screenshotUrl,
+    '/assets/aistudio/Screenshot_2026-12-11_204946_aa0f3bb9.png'
+  );
 });
 
 test('cycleIndex and formatProjectCounter wrap and format properly', () => {
-  assert.equal(cycleIndex(0, 7, -1), 6);
-  assert.equal(cycleIndex(6, 7, 1), 0);
-  assert.equal(formatProjectCounter(0, 7), 'PROJECT 01/07');
-  assert.equal(formatProjectCounter(6, 7), 'PROJECT 07/07');
+  assert.equal(cycleIndex(0, 9, -1), 8);
+  assert.equal(cycleIndex(8, 9, 1), 0);
+  assert.equal(formatProjectCounter(0, 9), 'PROJECT 01/09');
+  assert.equal(formatProjectCounter(8, 9), 'PROJECT 09/09');
 });
 
 test('filterProjectsByCategory filters by category and search query', () => {
   const aiOnly = filterProjectsByCategory(PORTFOLIO_PROJECTS, 'AI & LLM');
-  assert.equal(aiOnly.length, 3);
-  assert.equal(aiOnly[0].name, 'SENTRA AI');
-  assert.equal(aiOnly[1].name, 'SCAMSHIELD AI');
-  assert.equal(aiOnly[2].name, 'MYCROFT AI');
+  assert.equal(aiOnly.length, 2);
+  assert.equal(aiOnly[0].name, 'SCAMSHIELD AI');
+  assert.equal(aiOnly[1].name, 'MYCROFT AI');
 
   const sqlSearch = filterProjectsByCategory(PORTFOLIO_PROJECTS, 'ALL', 'SQL');
   assert.equal(sqlSearch.length, 1);
@@ -150,7 +169,7 @@ test('resolveCursorDescriptor and lerpPoint compute accurate cursor states', () 
 
   const vercelLink = resolveCursorDescriptor({
     tagName: 'A',
-    href: 'https://sentra-personal-ai.vercel.app/',
+    href: 'https://tastora-beta.vercel.app/',
   });
   assert.equal(vercelLink.variant, 'external');
   assert.equal(vercelLink.label, 'LIVE ↗');

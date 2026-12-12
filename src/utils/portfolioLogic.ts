@@ -39,8 +39,11 @@ export interface PortfolioProject {
   sourceNote: string;
   accentColor: string;
   previewType:
-    | 'sentra'
+    | 'estatex'
     | 'ss-interiors'
+    | 'tastora'
+    | 'koseli'
+    | 'alpin'
     | 'scamshield'
     | 'marginiq'
     | 'himalayan'
@@ -178,35 +181,28 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'sentra-ai',
+    id: 'estatex-real-estate',
     index: 1,
     numberLabel: '01',
-    name: 'SENTRA AI',
-    category: 'AI & LLM',
+    name: 'ESTATEX',
+    category: 'WEB & SAAS',
     shortDescription:
-      'Personal AI operating assistant with natural language control, multi-model chat, and workstation automation.',
+      'Luxury architectural real estate & spatial property intelligence platform with dual-currency valuation and live map routing.',
     architectureSummary:
-      'A full-featured AI operating assistant web application (PWA) integrating Gemini LLM models, real-time Google Search grounding, Reality Mode, Image Studio, Voice & Camera input, and a Desktop Agent sandbox.',
+      'An architectural real estate discovery and property intelligence web platform showcasing registered freehold villas in Lalitpur and Kathmandu with live Stadia Maps street routing, USD/NPR dual-currency valuation, multi-property comparison matrix, and private client consultation.',
     highlights: [
-      'Natural language workspace command bar (Ctrl+K) to control settings, switch LLM models, and dispatch desktop actions',
-      'Multi-modal AI workspace featuring Chat, Reality Mode, Image Studio, Voice & Camera, and Files & Knowledge',
-      'Installable Progressive Web App (PWA) deployed live on Vercel with workstation quick actions',
+      'Dual-currency valuation engine toggling instantaneously between USD ($) and NPR (रू) across verified Lalpurja freehold mandates',
+      'Interactive Map Explorer with live geospatial coordinates, elevation readouts, 5-year growth indices, and Stadia Maps street routing',
+      'Side-by-side Property Comparison Matrix, shortlist management, architectural film reel player, and client portal deployed live on Vercel',
     ],
-    technologies: [
-      'Python',
-      'JavaScript',
-      'AI Application Development',
-      'LLM Integration',
-      'Prompt Engineering',
-      'Google AI Studio',
-    ],
-    liveUrl: 'https://sentra-personal-ai.vercel.app/',
-    screenshotUrl: '/assets/aistudio/image_cdc421ed.png',
-    liveUrlPlaceholder: 'https://sentra-personal-ai.vercel.app/',
+    technologies: ['JavaScript', 'HTML', 'CSS', 'API Integration'],
+    liveUrl: 'https://estatex-x.vercel.app/',
+    screenshotUrl: '/assets/aistudio/Screenshot_2026-12-10_181253_c25a2ac2.png',
+    liveUrlPlaceholder: 'https://estatex-x.vercel.app/',
     sourceUrl: 'https://github.com/rohitsahani-dev',
-    sourceNote: 'Live on Vercel · sentra-personal-ai.vercel.app',
+    sourceNote: 'Live on Vercel · estatex-x.vercel.app',
     accentColor: '#c81e2b',
-    previewType: 'sentra',
+    previewType: 'estatex',
   },
   {
     id: 'ss-interiors-wallpapers',
@@ -233,9 +229,81 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     previewType: 'ss-interiors',
   },
   {
-    id: 'scamshield-ai',
+    id: 'tastora-restaurant',
     index: 3,
     numberLabel: '03',
+    name: 'TASTORA',
+    category: 'WEB & SAAS',
+    shortDescription:
+      'Conservatory kitchen, wood-fired culinary restaurant & artisanal food market web platform.',
+    architectureSummary:
+      'An interactive dining and artisanal food market web application featuring a live hearth spotlight with interactive numbered provenance pins, table reservation flows, curated menu exploration, and direct table/bag ordering.',
+    highlights: [
+      'Interactive Live Hearth Spotlight allowing guests to switch signature dishes and inspect numbered ingredient provenance pins',
+      'Integrated table reservation workflow, curated conservatory menu, and artisanal food market shopping bag',
+      'Rich botanical dark editorial aesthetic deployed live on Vercel with responsive desktop and mobile layouts',
+    ],
+    technologies: ['JavaScript', 'HTML', 'CSS', 'API Integration'],
+    liveUrl: 'https://tastora-beta.vercel.app/',
+    screenshotUrl: '/assets/aistudio/Screenshot_2026-12-10_175118_c39bd58d.png',
+    liveUrlPlaceholder: 'https://tastora-beta.vercel.app/',
+    sourceUrl: 'https://github.com/rohitsahani-dev',
+    sourceNote: 'Live on Vercel · tastora-beta.vercel.app',
+    accentColor: '#c81e2b',
+    previewType: 'tastora',
+  },
+  {
+    id: 'koseli-fashion',
+    index: 4,
+    numberLabel: '04',
+    name: 'KOSÉLI',
+    category: 'WEB & SAAS',
+    shortDescription:
+      'Contemporary luxury fashion house, editorial lookbook & digital storefront experience.',
+    architectureSummary:
+      'A refined fashion e-commerce and lookbook platform crafted around high-contrast editorial typography, seasonal collections for women and men, wishlist and bag management, and immersive brand storytelling.',
+    highlights: [
+      'Editorial fashion storefront showcasing New Arrivals, Women, Men, Collections, and seasonal Lookbook narratives',
+      'Interactive search, wishlist curation, customer account portal, and shopping bag architecture',
+      'High-fashion typographic hierarchy and responsive gallery layout deployed live on Vercel',
+    ],
+    technologies: ['JavaScript', 'HTML', 'CSS', 'API Integration'],
+    liveUrl: 'https://kosell-eosin.vercel.app/',
+    screenshotUrl: '/assets/aistudio/Screenshot_2026-12-10_175057_933da068.png',
+    liveUrlPlaceholder: 'https://kosell-eosin.vercel.app/',
+    sourceUrl: 'https://github.com/rohitsahani-dev',
+    sourceNote: 'Live on Vercel · kosell-eosin.vercel.app',
+    accentColor: '#b81d2a',
+    previewType: 'koseli',
+  },
+  {
+    id: 'alpin-writing-co',
+    index: 5,
+    numberLabel: '05',
+    name: 'ALPIN WRITING CO.',
+    category: 'WEB & SAAS',
+    shortDescription:
+      'Precision CNC-machined 316L stainless steel pen storefront, finish configurator & interactive drafting lab.',
+    architectureSummary:
+      'A Swiss-inspired industrial product storefront built for ALPIN Writing Co., showcasing the ALPIN 01 CNC-machined 316L stainless steel pen with live finish switching (Alpine Sage, Basalt Black, Glacier Silver), an interactive Drafting Lab, technical specs, and order tracking.',
+    highlights: [
+      'Interactive ALPIN 01 finish configurator switching live between Alpine Sage, Basalt Black, and Glacier Silver anodizations',
+      'Embedded interactive Drafting Lab, All-Weather performance showcase, specification explorer, and Track Order portal',
+      'Minimalist alpine topographic aesthetic with theme switcher and shopping bag deployed live on Vercel',
+    ],
+    technologies: ['JavaScript', 'HTML', 'CSS', 'API Integration'],
+    liveUrl: 'https://alpin-writer.vercel.app/',
+    screenshotUrl: '/assets/aistudio/Screenshot_2026-12-11_204946_aa0f3bb9.png',
+    liveUrlPlaceholder: 'https://alpin-writer.vercel.app/',
+    sourceUrl: 'https://github.com/rohitsahani-dev',
+    sourceNote: 'Live on Vercel · alpin-writer.vercel.app',
+    accentColor: '#4c5f4c',
+    previewType: 'alpin',
+  },
+  {
+    id: 'scamshield-ai',
+    index: 6,
+    numberLabel: '06',
     name: 'SCAMSHIELD AI',
     category: 'AI & LLM',
     shortDescription: 'AI-powered scam detection concept.',
@@ -255,8 +323,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'marginiq',
-    index: 4,
-    numberLabel: '04',
+    index: 7,
+    numberLabel: '07',
     name: 'MARGINIQ',
     category: 'WEB & SAAS',
     shortDescription: 'A SaaS project focused on business margin intelligence.',
@@ -275,30 +343,9 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     previewType: 'marginiq',
   },
   {
-    id: 'himalayan-kitchen',
-    index: 5,
-    numberLabel: '05',
-    name: 'HIMALAYAN KITCHEN',
-    category: 'WEB & SAAS',
-    shortDescription: 'A modern restaurant website demonstration.',
-    architectureSummary:
-      'A responsive hospitality and dining web demonstration showcasing modern editorial typography, curated menu presentation, and interactive guest inquiry flows.',
-    highlights: [
-      'Editorial food and menu presentation with category filtering',
-      'Responsive layout crafted for mobile diners and desktop visitors alike',
-      'Clean semantic HTML, custom CSS styling, and interactive JavaScript states',
-    ],
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    liveUrlPlaceholder: 'placeholder://himalayan-kitchen-demo-url',
-    sourceUrl: 'https://github.com/rohitsahani-dev',
-    sourceNote: 'GitHub profile link (replace with direct repo URL when published)',
-    accentColor: '#b81d2a',
-    previewType: 'himalayan',
-  },
-  {
     id: 'mycroft-ai',
-    index: 6,
-    numberLabel: '06',
+    index: 8,
+    numberLabel: '08',
     name: 'MYCROFT AI',
     category: 'AI & LLM',
     shortDescription: 'An AI assistant application.',
@@ -324,8 +371,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'weather-application',
-    index: 7,
-    numberLabel: '07',
+    index: 9,
+    numberLabel: '09',
     name: 'WEATHER APPLICATION',
     category: 'WEB & SAAS',
     shortDescription: 'A weather application built using web technologies.',
@@ -674,7 +721,7 @@ export const STUDIO_TECH_ITEMS: StudioTechItem[] = [
     specialty: 'Cloud Edge Deployment & CI/CD',
     stackLabel: 'Core Production Stack',
     description:
-      'Deploying production web applications and PWAs like SENTRA AI and SS Interiors with instant preview pipelines.',
+      'Deploying production web applications like EstateX, SS Interiors, Tastora, Koséli, and ALPIN Writing Co. with instant preview pipelines.',
     inquireTopic: 'WEBSITE DEVELOPMENT',
   },
   {

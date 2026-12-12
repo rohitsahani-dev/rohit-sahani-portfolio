@@ -1221,9 +1221,9 @@ export default function App() {
                     </div>
                     <p className="text-[11px] leading-[1.55] text-neutral-600">
                       <span className="text-[#0d0d0f] font-semibold mr-3">PORTFOLIO ·</span>
-                      Seven hands-on AI and web projects built by Rohit Sahani—headlined by live
-                      deployments of SENTRA AI and SS Interiors &amp; WallPapers alongside security,
-                      SaaS, and API applications.
+                      Nine hands-on AI and web projects built by Rohit Sahani—headlined by live
+                      deployments of EstateX, SS Interiors &amp; WallPapers, Tastora, Koséli, and
+                      ALPIN Writing Co. alongside security, SaaS, and API applications.
                     </p>
                   </div>
                 </motion.div>
@@ -1377,191 +1377,258 @@ export default function App() {
                 </div>
               </motion.div>
 
-              {/* Three-Column Interactive Spotlight (Preserving the Original Gallery Composition) */}
-              <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
-                {/* Left Column: Previous Project Context + Diagonal-Cropped Card */}
+              {/* Three-Column Symmetrical Interactive Spotlight */}
+              <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative z-10">
+                {/* Left Column: Previous Project Symmetrical Editorial Card */}
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.5, delay: 0.08 }}
-                  className="lg:col-span-4 flex flex-col justify-between"
+                  transition={{ duration: 0.5, delay: 0.06 }}
+                  className="lg:col-span-4 flex"
                 >
-                  <div className="max-w-[290px]">
-                    <div className="flex items-center gap-2 mb-2">
-                      <LabNodeMiniIcon size={14} />
-                      <span className="text-[10px] tracking-[0.26em] uppercase text-neutral-600 font-semibold">
-                        {leftProject.numberLabel} · {leftProject.name} :
-                      </span>
-                    </div>
-                    <p className="text-xs leading-[1.6] text-neutral-600">
-                      <span className="text-[#0d0d0f] font-semibold mr-2">ARCHITECTURE ·</span>
-                      {leftProject.architectureSummary}
-                    </p>
-                  </div>
+                  <div className="w-full h-full rounded-2xl bg-white border border-black/10 hover:border-[#b81d2a]/60 p-5 flex flex-col justify-between transition-all shadow-xs hover:shadow-lg">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-black/[0.07]">
+                        <div className="flex items-center gap-2">
+                          <LabNodeMiniIcon size={14} />
+                          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-neutral-500 font-semibold">
+                            PREV · {leftProject.numberLabel} / 0{PORTFOLIO_PROJECTS.length}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-[#b81d2a] font-semibold">
+                          {leftProject.category}
+                        </span>
+                      </div>
 
-                  <div className="mt-6">
-                    <button
-                      type="button"
-                      onClick={() => setModalProject(leftProject)}
-                      className="w-full max-w-[260px] h-44 rounded-2xl overflow-hidden shadow-lg hover:scale-[1.03] transition-transform duration-200 cursor-pointer block text-left border border-black/10"
-                      style={{
-                        clipPath: 'polygon(0 0, 100% 0, 92% 100%, 0% 100%)',
-                      }}
-                    >
-                      <ProjectArchitecturePreview project={leftProject} compact />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setModalProject(leftProject)}
+                        className="w-full h-44 rounded-xl overflow-hidden border border-black/10 hover:border-[#b81d2a] transition-all cursor-pointer block text-left group"
+                      >
+                        <div className="w-full h-full group-hover:scale-[1.02] transition-transform duration-300">
+                          <ProjectArchitecturePreview project={leftProject} compact />
+                        </div>
+                      </button>
+
+                      <div className="mt-4">
+                        <h4 className="font-display text-2xl tracking-wide uppercase text-[#0d0d0f]">
+                          {leftProject.numberLabel}. {leftProject.name}
+                        </h4>
+                        <p className="text-xs font-medium text-neutral-700 mt-1 line-clamp-1">
+                          {leftProject.shortDescription}
+                        </p>
+                        <p className="text-xs leading-[1.6] text-neutral-600 mt-2 line-clamp-3">
+                          <span className="text-[#0d0d0f] font-semibold mr-1.5">ARCHITECTURE ·</span>
+                          {leftProject.architectureSummary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 pt-3.5 border-t border-black/[0.07]">
+                      <div className="text-[11px] text-neutral-500 font-medium truncate mb-3">
+                        {leftProject.technologies.slice(0, 3).join(' · ')}
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCycleProject(-1)}
+                          className="text-[11px] font-mono tracking-wider uppercase text-neutral-600 hover:text-[#0d0d0f] transition-colors cursor-pointer"
+                        >
+                          ← Prev Spotlight
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setModalProject(leftProject)}
+                          className="text-[11px] font-display tracking-wider uppercase text-[#b81d2a] hover:text-[#0d0d0f] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                        >
+                          <span>Inspect</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </motion.div>
 
-                {/* Center Column: Interactive Dark Project Spotlight Card + Rohit Portrait Cutout */}
+                {/* Center Column: Active Dark Architectural Spotlight Card */}
                 <motion.div
-                  initial={{ opacity: 0, y: 32 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="lg:col-span-4 relative flex justify-center pb-14"
+                  className="lg:col-span-4 flex"
                 >
-                  <div className="w-[290px] sm:w-[310px] rounded-[30px] bg-[#111114] text-white p-5 pt-7 relative shadow-[0_24px_50px_rgba(0,0,0,0.28)]">
-                    {/* Top Center Lab Emblem straddling card edge */}
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full ring-4 ring-[#f6f6f6] bg-[#111114]">
-                      <LabNodeMiniIcon size={30} />
-                    </div>
-
-                    <div className="text-center">
-                      <div className="text-[9px] tracking-[0.32em] uppercase text-white/60">
-                        SPOTLIGHT · {spotlightProject.numberLabel} / 0{PORTFOLIO_PROJECTS.length}
+                  <div className="w-full h-full rounded-2xl bg-[#111114] text-white p-5 flex flex-col justify-between border border-white/10 shadow-[0_20px_45px_rgba(0,0,0,0.22)] relative">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                        <div className="flex items-center gap-2">
+                          <LabNodeMiniIcon size={16} />
+                          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/70 font-semibold">
+                            SPOTLIGHT · {spotlightProject.numberLabel} / 0{PORTFOLIO_PROJECTS.length}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-[#ff5a67] font-semibold">
+                          {spotlightProject.liveUrl ? 'LIVE DEPLOYMENT' : 'FEATURED BUILD'}
+                        </span>
                       </div>
-                      <h4 className="font-display text-2xl md:text-[28px] tracking-wide uppercase text-white mt-0.5">
-                        {spotlightProject.name}
-                      </h4>
-                    </div>
 
-                    {/* 2x2 Bento Grid inside the Dark Project Card */}
-                    <div className="grid grid-cols-2 gap-2.5 mt-4">
-                      {/* Preview Tile */}
                       <button
                         type="button"
                         onClick={() => setModalProject(spotlightProject)}
-                        className="relative rounded-2xl overflow-hidden h-24 bg-[#1c1c21] group cursor-pointer text-left border border-white/10 p-2.5 flex flex-col justify-between"
+                        className="w-full h-44 rounded-xl overflow-hidden border border-white/15 hover:border-[#ff5a67] transition-all cursor-pointer block text-left group relative"
                       >
-                        <span className="text-[8px] font-mono uppercase tracking-wider text-[#ff5a67]">
-                          {spotlightProject.category}
-                        </span>
-                        <span className="font-display text-xs uppercase text-white leading-tight line-clamp-2">
+                        <div className="w-full h-full group-hover:scale-[1.02] transition-transform duration-300">
+                          <ProjectArchitecturePreview project={spotlightProject} compact />
+                        </div>
+                      </button>
+
+                      <div className="mt-4">
+                        <h4 className="font-display text-2xl tracking-wide uppercase text-white">
+                          {spotlightProject.numberLabel}. {spotlightProject.name}
+                        </h4>
+                        <p className="text-xs text-white/75 mt-1 line-clamp-1">
                           {spotlightProject.shortDescription}
-                        </span>
-                        <span className="text-[8px] tracking-[0.22em] uppercase text-white/60">
-                          INSPECT ↗
-                        </span>
-                      </button>
+                        </p>
+                      </div>
 
-                      {/* Project Selector Tile */}
-                      <button
-                        type="button"
-                        onClick={() => handleCycleProject(1)}
-                        className="rounded-2xl bg-[#1a1a1f] hover:bg-[#222229] p-2.5 h-24 flex flex-col items-center justify-center text-center transition-colors cursor-pointer border border-white/5"
-                      >
-                        <span className="text-[#c81e2b] text-[9px] leading-none mb-1">▼</span>
-                        <span className="text-[8px] tracking-[0.22em] uppercase text-white/55">
-                          SWITCH WORK :
-                        </span>
-                        <span className="font-display text-xs md:text-[13px] leading-tight tracking-wide uppercase text-white mt-1">
-                          NEXT PROJECT ({((activeProjectIndex + 1) % PORTFOLIO_PROJECTS.length) + 1}
-                          /{PORTFOLIO_PROJECTS.length})
-                        </span>
-                      </button>
+                      {/* Symmetrical 2x2 Bento Grid inside the Dark Project Card */}
+                      <div className="grid grid-cols-2 gap-2.5 mt-3.5">
+                        <button
+                          type="button"
+                          onClick={() => setModalProject(spotlightProject)}
+                          className="rounded-xl h-16 bg-[#1a1a1f] hover:bg-[#222229] border border-white/8 px-3 py-2 flex flex-col justify-center text-left transition-colors cursor-pointer"
+                        >
+                          <span className="text-[8px] font-mono uppercase tracking-[0.2em] text-[#ff5a67]">
+                            DOMAIN
+                          </span>
+                          <span className="font-display text-xs tracking-wide uppercase text-white mt-0.5 truncate">
+                            {spotlightProject.category}
+                          </span>
+                        </button>
 
-                      {/* Stack Tile */}
-                      <button
-                        type="button"
-                        onClick={() => setModalProject(spotlightProject)}
-                        className="rounded-2xl bg-[#1a1a1f] hover:bg-[#222229] py-2.5 px-3 text-center transition-colors cursor-pointer"
-                      >
-                        <div className="text-[8px] tracking-[0.24em] uppercase text-white/55">
-                          CORE STACK
-                        </div>
-                        <div className="font-display text-xs tracking-wide uppercase text-white mt-0.5 truncate">
-                          {spotlightProject.technologies.slice(0, 2).join(' · ')}
-                        </div>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setModalProject(spotlightProject)}
+                          className="rounded-xl h-16 bg-[#1a1a1f] hover:bg-[#222229] border border-white/8 px-3 py-2 flex flex-col justify-center text-left transition-colors cursor-pointer"
+                        >
+                          <span className="text-[8px] font-mono uppercase tracking-[0.2em] text-white/55">
+                            CORE STACK
+                          </span>
+                          <span className="font-display text-xs tracking-wide uppercase text-white mt-0.5 truncate">
+                            {spotlightProject.technologies.slice(0, 2).join(' · ')}
+                          </span>
+                        </button>
 
-                      {/* Live URL or GitHub Source Tile */}
-                      <a
-                        href={spotlightProject.liveUrl || spotlightProject.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-2xl bg-[#1a1a1f] hover:bg-[#222229] py-2.5 px-3 text-center transition-colors block border border-white/5"
-                      >
-                        <div className="text-[8px] tracking-[0.24em] uppercase text-[#ff5a67]">
-                          {spotlightProject.liveUrl ? 'VERCEL LIVE' : 'GITHUB'}
-                        </div>
-                        <div className="font-display text-xs tracking-wide uppercase text-white mt-0.5">
-                          {spotlightProject.liveUrl ? 'LAUNCH APP ↗' : 'SOURCE ↗'}
-                        </div>
-                      </a>
+                        <button
+                          type="button"
+                          onClick={() => handleCycleProject(1)}
+                          className="rounded-xl h-16 bg-[#1a1a1f] hover:bg-[#222229] border border-white/8 px-3 py-2 flex flex-col justify-center text-left transition-colors cursor-pointer"
+                        >
+                          <span className="text-[8px] font-mono uppercase tracking-[0.2em] text-white/55">
+                            SWITCH WORK
+                          </span>
+                          <span className="font-display text-xs tracking-wide uppercase text-white mt-0.5 truncate">
+                            NEXT ({((activeProjectIndex + 1) % PORTFOLIO_PROJECTS.length) + 1}/
+                            {PORTFOLIO_PROJECTS.length}) →
+                          </span>
+                        </button>
+
+                        <a
+                          href={spotlightProject.liveUrl || spotlightProject.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-xl h-16 bg-[#1a1a1f] hover:bg-[#222229] border border-white/8 px-3 py-2 flex flex-col justify-center text-left transition-colors"
+                        >
+                          <span className="text-[8px] font-mono uppercase tracking-[0.2em] text-[#ff5a67]">
+                            {spotlightProject.liveUrl ? 'VERCEL LIVE' : 'GITHUB'}
+                          </span>
+                          <span className="font-display text-xs tracking-wide uppercase text-white mt-0.5 truncate">
+                            {spotlightProject.liveUrl ? 'LAUNCH APP ↗' : 'SOURCE CODE ↗'}
+                          </span>
+                        </a>
+                      </div>
                     </div>
 
                     {/* Inspect Case Study Button */}
                     <button
                       type="button"
                       onClick={() => setModalProject(spotlightProject)}
-                      className="w-full mt-3 bg-[#b81d2a] hover:bg-[#d12231] text-white rounded-full py-2.5 px-5 flex items-center justify-between text-xs font-medium transition-colors cursor-pointer relative z-20"
+                      className="w-full mt-4 bg-[#b81d2a] hover:bg-[#d12231] text-white rounded-xl py-2.5 px-4 flex items-center justify-between text-xs font-medium transition-colors cursor-pointer"
                     >
-                      <span>View Project Details</span>
+                      <span>View Project Case Study</span>
                       <span aria-hidden="true">→</span>
                     </button>
                   </div>
-
-                  {/* Overlapping Rohit Sahani Editorial Suit Portrait Badge on Bottom-Right of Spotlight Card */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 22, scale: 0.92 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl bg-[#09090b] border-2 border-[#b81d2a] overflow-hidden absolute -bottom-4 -right-2 sm:-right-6 z-30 shadow-2xl pointer-events-none select-none"
-                  >
-                    <img
-                      src={resolveAssetPath(PERSONAL_IDENTITY.portraits.suitEditorial)}
-                      alt="Rohit Sahani builder portrait in suit"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-[center_35%] scale-115"
-                    />
-                  </motion.div>
                 </motion.div>
 
-                {/* Right Column: Next Project Context + Diagonal-Cropped Card */}
+                {/* Right Column: Next Project Symmetrical Editorial Card */}
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.5, delay: 0.12 }}
-                  className="lg:col-span-4 flex flex-col justify-between items-start lg:items-end"
+                  className="lg:col-span-4 flex"
                 >
-                  <div className="max-w-[290px]">
-                    <div className="flex items-center gap-2 mb-2">
-                      <LabNodeMiniIcon size={14} />
-                      <span className="text-[10px] tracking-[0.26em] uppercase text-neutral-600 font-semibold">
-                        {rightProject.numberLabel} · {rightProject.name} :
-                      </span>
-                    </div>
-                    <p className="text-xs leading-[1.6] text-neutral-600">
-                      <span className="text-[#0d0d0f] font-semibold mr-2">OVERVIEW ·</span>
-                      {rightProject.architectureSummary}
-                    </p>
-                  </div>
+                  <div className="w-full h-full rounded-2xl bg-white border border-black/10 hover:border-[#b81d2a]/60 p-5 flex flex-col justify-between transition-all shadow-xs hover:shadow-lg">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-black/[0.07]">
+                        <div className="flex items-center gap-2">
+                          <LabNodeMiniIcon size={14} />
+                          <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-neutral-500 font-semibold">
+                            NEXT · {rightProject.numberLabel} / 0{PORTFOLIO_PROJECTS.length}
+                          </span>
+                        </div>
+                        <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-[#b81d2a] font-semibold">
+                          {rightProject.category}
+                        </span>
+                      </div>
 
-                  <div className="mt-6 self-end">
-                    <button
-                      type="button"
-                      onClick={() => setModalProject(rightProject)}
-                      className="w-full max-w-[260px] h-44 rounded-2xl overflow-hidden shadow-lg hover:scale-[1.03] transition-transform duration-200 cursor-pointer block text-left border border-black/10"
-                      style={{
-                        clipPath: 'polygon(8% 0, 100% 0, 100% 100%, 0% 100%)',
-                      }}
-                    >
-                      <ProjectArchitecturePreview project={rightProject} compact />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setModalProject(rightProject)}
+                        className="w-full h-44 rounded-xl overflow-hidden border border-black/10 hover:border-[#b81d2a] transition-all cursor-pointer block text-left group"
+                      >
+                        <div className="w-full h-full group-hover:scale-[1.02] transition-transform duration-300">
+                          <ProjectArchitecturePreview project={rightProject} compact />
+                        </div>
+                      </button>
+
+                      <div className="mt-4">
+                        <h4 className="font-display text-2xl tracking-wide uppercase text-[#0d0d0f]">
+                          {rightProject.numberLabel}. {rightProject.name}
+                        </h4>
+                        <p className="text-xs font-medium text-neutral-700 mt-1 line-clamp-1">
+                          {rightProject.shortDescription}
+                        </p>
+                        <p className="text-xs leading-[1.6] text-neutral-600 mt-2 line-clamp-3">
+                          <span className="text-[#0d0d0f] font-semibold mr-1.5">OVERVIEW ·</span>
+                          {rightProject.architectureSummary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 pt-3.5 border-t border-black/[0.07]">
+                      <div className="text-[11px] text-neutral-500 font-medium truncate mb-3">
+                        {rightProject.technologies.slice(0, 3).join(' · ')}
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setModalProject(rightProject)}
+                          className="text-[11px] font-display tracking-wider uppercase text-[#b81d2a] hover:text-[#0d0d0f] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                        >
+                          <span>Inspect</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCycleProject(1)}
+                          className="text-[11px] font-mono tracking-wider uppercase text-neutral-600 hover:text-[#0d0d0f] transition-colors cursor-pointer"
+                        >
+                          Next Spotlight →
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </motion.div>
               </div>
@@ -1597,11 +1664,7 @@ export default function App() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ duration: 0.45, delay: idx * 0.05 }}
-                      className={`group rounded-2xl bg-white border border-black/10 hover:border-[#b81d2a] overflow-hidden flex flex-col justify-between transition-all shadow-xs hover:shadow-xl ${
-                        (idx === 0 || idx === 6) && projectCategoryFilter === 'ALL'
-                          ? 'md:col-span-2 lg:col-span-2'
-                          : ''
-                      }`}
+                      className="group rounded-2xl bg-white border border-black/10 hover:border-[#b81d2a] overflow-hidden flex flex-col justify-between transition-all shadow-xs hover:shadow-xl"
                     >
                       <div>
                         {/* Large Project Preview Area */}

@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import {
   ALL_TECHNOLOGIES,
   HERO_MARQUEE_ITEMS,
+  PORTFOLIO_PROJECTS,
   PortfolioProject,
   CursorDescriptor,
   resolveCursorDescriptor,
@@ -368,7 +369,7 @@ export function EditorialPortraitCollage({
       >
         <div className="flex items-center justify-between text-[9px] font-mono text-white/90">
           <span>{activeStageTitle}</span>
-          <span>07 PROJECTS</span>
+          <span>{String(PORTFOLIO_PROJECTS.length).padStart(2, '0')} PROJECTS</span>
         </div>
         <div className="my-auto">
           <div className="font-display text-2xl leading-none text-white">AI + WEB</div>

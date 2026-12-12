@@ -276,7 +276,7 @@ export function AboutCodeLiveBySection({
               </div>
               <div>
                 <div className="font-mono text-lg sm:text-xl font-bold text-[#e63946] leading-none">
-                  07
+                  {String(PORTFOLIO_PROJECTS.length).padStart(2, '0')}
                 </div>
                 <div className="text-[11px] text-white/60 mt-1">Featured Works</div>
               </div>
@@ -401,7 +401,7 @@ export function AboutCodeLiveBySection({
                     &gt; stdout · node v22.0.0
                   </div>
                   <div className="bg-black/50 rounded p-3 border border-emerald-500/25 text-[11px] leading-relaxed">
-                    {`{ name: "Rohit Sahani", role: "Web Developer & BIT Student", location: "Biratnagar, Nepal", activeProjects: 7, status: "OPEN_FOR_COLLABORATION" }`}
+                    {`{ name: "Rohit Sahani", role: "Web Developer & BIT Student", location: "Biratnagar, Nepal", activeProjects: ${PORTFOLIO_PROJECTS.length}, status: "OPEN_FOR_COLLABORATION" }`}
                   </div>
                 </motion.div>
               )}
