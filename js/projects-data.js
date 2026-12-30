@@ -28,7 +28,9 @@
       tech: ['Web Frontend', 'Stadia Maps', 'Valhalla Routing', 'USD/NPR Toggle', 'Vercel'],
       liveUrl: 'https://estatex-x.vercel.app/',
       githubUrl: null,
-      image: './assets/images/project-estatex.png',
+      image: './assets/images/project-estatex.webp',
+      imageWidth: 1280,
+      imageHeight: 720,
       alt: 'EstateX architectural real estate platform screenshot showing Jhamsikhel villa listing, USD/NPR toggle, and comparison matrix bar',
       caseStudy: {
         overview:
@@ -81,7 +83,9 @@
       tech: ['Web Frontend', 'Interactive UI', 'Commerce Cart', 'Responsive Design', 'Vercel'],
       liveUrl: 'https://tastora-beta.vercel.app/',
       githubUrl: null,
-      image: './assets/images/project-tastora.png',
+      image: './assets/images/project-tastora.webp',
+      imageWidth: 1280,
+      imageHeight: 720,
       alt: 'TASTORA restaurant homepage screenshot showing interactive numbered ingredient pins on Prime Cast-Iron Herb Ribeye',
       caseStudy: {
         overview:
@@ -134,7 +138,9 @@
       tech: ['TypeScript', 'React', 'Vite', 'RAG Workflow', 'Server API', 'SQL Migrations'],
       liveUrl: 'https://campus-ai-portal.vercel.app/',
       githubUrl: 'https://github.com/rohitsahani-dev/CampusAi',
-      image: './assets/images/project-campus-ai.png',
+      image: './assets/images/project-campus-ai.webp',
+      imageWidth: 1280,
+      imageHeight: 800,
       alt: 'CAMPUS AI portal screenshot showing the Biratnagar International College overview mockup, Campus AI Assistant, and admissions RAG interface',
       caseStudy: {
         overview:
@@ -190,7 +196,9 @@
       tech: ['Web Frontend', 'Finish Switcher UI', 'Theme Toggle', 'Responsive Design', 'Vercel'],
       liveUrl: 'https://alpin-writer.vercel.app/',
       githubUrl: null,
-      image: './assets/images/project-alpin.png',
+      image: './assets/images/project-alpin.webp',
+      imageWidth: 1280,
+      imageHeight: 719,
       alt: 'ALPIN Writing Co. product storefront screenshot showing Alpine Sage stainless steel pen finish selector',
       caseStudy: {
         overview:
@@ -242,7 +250,9 @@
       tech: ['Web Frontend', 'Editorial Grid', 'Storefront UX', 'Responsive Design', 'Vercel'],
       liveUrl: 'https://kosell-eosin.vercel.app/',
       githubUrl: null,
-      image: './assets/images/project-koseli.png',
+      image: './assets/images/project-koseli.webp',
+      imageWidth: 1280,
+      imageHeight: 720,
       alt: 'KOSÉLI fashion storefront screenshot displaying editorial lookbook hero and centered serif brand navigation',
       caseStudy: {
         overview:
@@ -294,7 +304,9 @@
       tech: ['React 19', 'TypeScript', 'Express 5', 'Tailwind CSS', 'Zod', 'Supabase', 'Gemini API'],
       liveUrl: 'https://token-trim-x.vercel.app/',
       githubUrl: 'https://github.com/rohitsahani-dev/TokenTrim',
-      image: './assets/images/project-tokentrim.png',
+      image: './assets/images/project-tokentrim.webp',
+      imageWidth: 1280,
+      imageHeight: 720,
       alt: 'TokenTrim Overview dashboard screenshot showing local workspace LLM spending KPIs and Current vs. Optimized Spending bar chart',
       caseStudy: {
         overview:
@@ -353,7 +365,9 @@
       tech: ['React 19', 'TypeScript', 'Vite 8', 'React Router', 'Recharts', 'Tailwind CSS'],
       liveUrl: null,
       githubUrl: 'https://github.com/rohitsahani-dev/studenthub-management-system',
-      image: './assets/images/project-studenthub.png',
+      image: './assets/images/project-studenthub.webp',
+      imageWidth: 1280,
+      imageHeight: 679,
       alt: 'StudentHub dashboard screenshot showing student KPI cards with sparklines, Student Overview cumulative enrollment chart, and Recently Registered list',
       caseStudy: {
         overview:
@@ -403,12 +417,12 @@
       title: 'Web Interfaces',
       desc: 'Building semantic, accessible, and responsive interfaces across desktop, tablet, and mobile screens.',
       items: [
-        { name: 'HTML5', status: 'active' },
-        { name: 'CSS3 & Responsive Design', status: 'active' },
-        { name: 'JavaScript (ES6+)', status: 'active' },
-        { name: 'TypeScript', status: 'active' },
-        { name: 'React', status: 'active' },
-        { name: 'Next.js', status: 'active' },
+        { name: 'HTML5', status: 'active', icon: 'skill-html5' },
+        { name: 'CSS3 & Responsive Design', status: 'active', icon: 'skill-css3' },
+        { name: 'JavaScript (ES6+)', status: 'active', icon: 'skill-javascript' },
+        { name: 'TypeScript', status: 'active', icon: 'skill-typescript' },
+        { name: 'React', status: 'active', icon: 'skill-react' },
+        { name: 'Next.js', status: 'active', icon: 'skill-nextjs' },
       ],
     },
     {
@@ -417,12 +431,12 @@
       title: 'APIs & Intelligence',
       desc: 'Connecting web interfaces with backend routes, validation schemas, and practical AI API workflows.',
       items: [
-        { name: 'Python', status: 'active' },
-        { name: 'REST API Integration', status: 'active' },
-        { name: 'Node.js & Express', status: 'active' },
-        { name: 'Zod Schema Validation', status: 'active' },
-        { name: 'AI / LLM API Integration', status: 'learning' },
-        { name: 'Webhooks & Concurrency', status: 'learning' },
+        { name: 'Python', status: 'active', icon: 'skill-python' },
+        { name: 'REST API Integration', status: 'active', icon: 'skill-rest-api' },
+        { name: 'Node.js & Express', status: 'active', icon: 'skill-nodejs' },
+        { name: 'Zod Schema Validation', status: 'active', icon: 'skill-zod' },
+        { name: 'AI / LLM API Integration', status: 'learning', icon: 'skill-ai-llm' },
+        { name: 'Webhooks & Concurrency', status: 'learning', icon: 'skill-webhooks' },
       ],
     },
     {
@@ -431,11 +445,11 @@
       title: 'Data & Storage',
       desc: 'Modeling relational SQL schemas, cloud databases, and safe client-side persistence.',
       items: [
-        { name: 'PostgreSQL', status: 'active' },
-        { name: 'MySQL', status: 'active' },
-        { name: 'Firebase Services', status: 'active' },
-        { name: 'Supabase', status: 'active' },
-        { name: 'Prisma / Drizzle ORM', status: 'learning' },
+        { name: 'PostgreSQL', status: 'active', icon: 'skill-postgresql' },
+        { name: 'MySQL', status: 'active', icon: 'skill-mysql' },
+        { name: 'Firebase Services', status: 'active', icon: 'skill-firebase' },
+        { name: 'Supabase', status: 'active', icon: 'skill-supabase' },
+        { name: 'Prisma / Drizzle ORM', status: 'learning', icon: 'skill-prisma' },
       ],
     },
     {
@@ -444,11 +458,11 @@
       title: 'Workflow & Delivery',
       desc: 'Version control, local editors, cloud deployment, and growing automated testing habits.',
       items: [
-        { name: 'Git & GitHub', status: 'active' },
-        { name: 'VS Code', status: 'active' },
-        { name: 'Vercel Deployment', status: 'active' },
-        { name: 'Vitest / node:test', status: 'learning' },
-        { name: 'Docker & Containers', status: 'learning' },
+        { name: 'Git & GitHub', status: 'active', icon: 'skill-git' },
+        { name: 'VS Code', status: 'active', icon: 'skill-vscode' },
+        { name: 'Vercel Deployment', status: 'active', icon: 'skill-vercel' },
+        { name: 'Vitest / node:test', status: 'learning', icon: 'skill-vitest' },
+        { name: 'Docker & Containers', status: 'learning', icon: 'skill-docker' },
       ],
     },
   ];

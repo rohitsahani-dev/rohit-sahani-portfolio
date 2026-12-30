@@ -21,17 +21,17 @@ Zero frontend frameworks (no React, Next.js, Vue, Angular, Tailwind, or Bootstra
 ├── assets/
 │   ├── Rohit-Sahani-CV.pdf
 │   ├── images/
-│   │   ├── hero-glass-cube.jpg
-│   │   ├── edu-glass-structure.jpg
-│   │   ├── contact-glass-node.jpg
-│   │   ├── rohit-portrait.jpg
-│   │   ├── project-koseli.png
-│   │   ├── project-tastora.png
-│   │   ├── project-alpin.png
-│   │   ├── project-estatex.png
-│   │   ├── project-campus-ai.png
-│   │   ├── project-tokentrim.png
-│   │   └── project-studenthub.png
+│   │   ├── hero-glass-cube.webp
+│   │   ├── edu-glass-structure.webp
+│   │   ├── contact-glass-node.webp
+│   │   ├── rohit-portrait.webp
+│   │   ├── project-estatex.webp
+│   │   ├── project-tastora.webp
+│   │   ├── project-campus-ai.webp
+│   │   ├── project-alpin.webp
+│   │   ├── project-koseli.webp
+│   │   ├── project-tokentrim.webp
+│   │   └── project-studenthub.webp
 │   └── icons/
 │       ├── favicon.svg
 │       ├── favicon.png

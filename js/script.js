@@ -145,7 +145,9 @@
       img.src = project.image;
       img.alt = project.alt;
       img.className = 'project-shot';
-      img.loading = 'lazy';
+      if (project.imageWidth) img.width = project.imageWidth;
+      if (project.imageHeight) img.height = project.imageHeight;
+      img.loading = isFeatured ? 'eager' : 'lazy';
       img.decoding = 'async';
       wrap.appendChild(img);
       media.appendChild(wrap);
@@ -344,8 +346,27 @@
       const list = el('ul', 'skill-list');
       group.items.forEach((item) => {
         const li = el('li', `skill-item skill-${item.status}`);
+        const main = el('div', 'skill-item-main');
+
+        if (item.icon) {
+          const iconBox = el('span', 'skill-icon-box');
+          iconBox.setAttribute('aria-hidden', 'true');
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('class', 'skill-icon');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('focusable', 'false');
+          const use = document.createElementNS(svgNS, 'use');
+          use.setAttribute('href', `#${item.icon}`);
+          svg.appendChild(use);
+          iconBox.appendChild(svg);
+          main.appendChild(iconBox);
+        }
+
+        main.appendChild(el('span', 'skill-name', item.name));
+
         li.append(
-          el('span', 'skill-name', item.name),
+          main,
           el(
             'span',
             `skill-status skill-status-${item.status}`,
@@ -432,6 +453,8 @@
       const img = document.createElement('img');
       img.src = project.image;
       img.alt = project.alt;
+      if (project.imageWidth) img.width = project.imageWidth;
+      if (project.imageHeight) img.height = project.imageHeight;
       img.decoding = 'async';
       const cap = el('figcaption', 'cs-figcaption', `LIVE CAPTURE — ${project.alt}`);
       fig.append(img, cap);
@@ -655,22 +678,50 @@
     });
   }
 
-  // ── Scroll Header, Progress Bar & Active Section Spy ────────────────
-  function updateScrollUI() {
+  // ── Scroll Header, Progress Bar & Active Section Spy (rAF-throttled) ──
+  let cachedMaxScroll = 0;
+  let scrollRafId = 0;
+
+  function recomputeMaxScroll() {
+    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function applyScrollUI() {
+    scrollRafId = 0;
     const scrollY = window.scrollY || window.pageYOffset;
     if (header) {
       header.classList.toggle('is-scrolled', scrollY > 18);
     }
     if (scrollProgress) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      const ratio = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, scrollY / cachedMaxScroll)) : 0;
       scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
   }
 
-  updateScrollUI();
+  function updateScrollUI() {
+    if (!scrollRafId) {
+      scrollRafId = window.requestAnimationFrame(applyScrollUI);
+    }
+  }
+
+  recomputeMaxScroll();
+  applyScrollUI();
   window.addEventListener('scroll', updateScrollUI, { passive: true });
-  window.addEventListener('resize', updateScrollUI, { passive: true });
+  window.addEventListener('resize', () => {
+    recomputeMaxScroll();
+    updateScrollUI();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    recomputeMaxScroll();
+    updateScrollUI();
+  }, { once: true });
+  if ('ResizeObserver' in window) {
+    const docResizeObserver = new ResizeObserver(() => {
+      recomputeMaxScroll();
+      updateScrollUI();
+    });
+    docResizeObserver.observe(document.documentElement);
+  }
 
   const observedSections = Array.from(document.querySelectorAll('section[data-section]'));
   if ('IntersectionObserver' in window && observedSections.length) {
@@ -789,10 +840,14 @@
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const name = (document.getElementById('contact-name').value || '').trim();
-      const email = (document.getElementById('contact-email').value || '').trim();
-      const subject = (document.getElementById('contact-subject').value || '').trim();
-      const message = (document.getElementById('contact-message').value || '').trim();
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const subjectInput = document.getElementById('contact-subject');
+      const messageInput = document.getElementById('contact-message');
+      const name = (nameInput ? nameInput.value : '').trim();
+      const email = (emailInput ? emailInput.value : '').trim();
+      const subject = (subjectInput ? subjectInput.value : '').trim();
+      const message = (messageInput ? messageInput.value : '').trim();
 
       let valid = true;
 
