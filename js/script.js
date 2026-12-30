@@ -12,14 +12,21 @@
   const EMAIL = DATA.email;
   const PROJECTS = DATA.projects;
   const SKILL_GROUPS = DATA.skillGroups || [];
+  const HERO_PREVIEWS = DATA.heroPreviews || [];
+  const AI_SYSTEM_IDS = DATA.aiSystemIds || [];
   const CASE_STUDY_PREFIX = '#case-study/';
 
-  // ── Dynamic Canonical & OpenGraph URL ───────────────────────────────
+  // ── Dynamic Canonical & OpenGraph URLs ──────────────────────────────
   const pageUrl = window.location.origin + window.location.pathname;
   const canonicalEl = document.getElementById('canonical-url');
   const ogUrlEl = document.getElementById('og-url');
+  const ogImageEl = document.getElementById('og-image');
+  const twitterImageEl = document.getElementById('twitter-image');
   if (canonicalEl) canonicalEl.setAttribute('href', pageUrl);
   if (ogUrlEl) ogUrlEl.setAttribute('content', pageUrl);
+  const absOgImg = new URL('./assets/images/rohit-portrait.webp', pageUrl).href;
+  if (ogImageEl) ogImageEl.setAttribute('content', absOgImg);
+  if (twitterImageEl) twitterImageEl.setAttribute('content', absOgImg);
 
   // ── DOM References ──────────────────────────────────────────────────
   const header = document.getElementById('site-header');
@@ -31,8 +38,20 @@
   const projectsGrid = document.getElementById('projects-grid');
   const projectsCount = document.getElementById('projects-count');
   const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
+  const aiSystemsGrid = document.getElementById('ai-systems-grid');
+  const openTokentrimBtn = document.getElementById('open-tokentrim-link');
   const skillsGrid = document.getElementById('skills-grid');
   const toastEl = document.getElementById('toast');
+
+  // Hero Live Work Preview references
+  const heroPreviewImg = document.getElementById('hero-preview-img');
+  const heroPreviewTitle = document.getElementById('hero-preview-title');
+  const heroPreviewCat = document.getElementById('hero-preview-cat');
+  const heroPreviewIndex = document.getElementById('hero-preview-index');
+  const heroPreviewOpen = document.getElementById('hero-preview-open');
+  const heroPreviewStudy = document.getElementById('hero-preview-study');
+  const heroPreviewLive = document.getElementById('hero-preview-live');
+  const heroPreviewTabs = document.getElementById('hero-preview-tabs');
 
   // Dedicated Case Study view references
   const caseStudyView = document.getElementById('case-study-view');
@@ -98,15 +117,17 @@
       el('p', 'schematic-sub', schematic.sub)
     );
 
-    const bars = el('div', 'schematic-bars');
-    bars.setAttribute('aria-hidden', 'true');
-    schematic.bars.forEach((pct, i) => {
-      const b = document.createElement('span');
-      b.style.height = `${pct}%`;
-      if (i === 2 || i === 4) b.classList.add('bar-accent');
-      bars.appendChild(b);
-    });
-    center.appendChild(bars);
+    if (Array.isArray(schematic.bars) && schematic.bars.length) {
+      const bars = el('div', 'schematic-bars');
+      bars.setAttribute('aria-hidden', 'true');
+      schematic.bars.forEach((pct, i) => {
+        const b = document.createElement('span');
+        b.style.height = `${pct}%`;
+        if (i === 2 || i === 4) b.classList.add('bar-accent');
+        bars.appendChild(b);
+      });
+      center.appendChild(bars);
+    }
 
     const bottom = el('div', 'schematic-bottom');
     bottom.append(
@@ -181,18 +202,96 @@
     return links;
   }
 
-  // ── Render Featured 3 Flagship Projects ─────────────────────────────
+  // ── Hero Interactive Real-Work Preview Switcher ─────────────────────
+  const heroItems = HERO_PREVIEWS.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+  let activeHeroIdx = 0;
+
+  function setHeroPreview(idx) {
+    if (!heroItems.length) return;
+    activeHeroIdx = ((idx % heroItems.length) + heroItems.length) % heroItems.length;
+    const project = heroItems[activeHeroIdx];
+
+    if (heroPreviewImg && project.image) {
+      heroPreviewImg.src = project.image;
+      heroPreviewImg.alt = project.alt;
+      if (project.imageWidth) heroPreviewImg.width = project.imageWidth;
+      if (project.imageHeight) heroPreviewImg.height = project.imageHeight;
+    }
+    if (heroPreviewTitle) heroPreviewTitle.textContent = project.name;
+    if (heroPreviewCat) heroPreviewCat.textContent = project.category;
+    if (heroPreviewIndex) {
+      heroPreviewIndex.textContent = `${String(activeHeroIdx + 1).padStart(2, '0')} / ${String(heroItems.length).padStart(2, '0')}`;
+    }
+    if (heroPreviewOpen) {
+      heroPreviewOpen.setAttribute('aria-label', `Open ${project.name} case study`);
+    }
+    if (heroPreviewLive && project.liveUrl) {
+      heroPreviewLive.href = project.liveUrl;
+      heroPreviewLive.hidden = false;
+    } else if (heroPreviewLive) {
+      heroPreviewLive.hidden = true;
+    }
+
+    if (heroPreviewTabs) {
+      Array.from(heroPreviewTabs.querySelectorAll('.showcase-tab')).forEach((btn, i) => {
+        const isActive = i === activeHeroIdx;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+    }
+  }
+
+  function initHeroPreview() {
+    if (!heroPreviewTabs || !heroItems.length) return;
+    heroPreviewTabs.innerHTML = '';
+
+    heroItems.forEach((project, idx) => {
+      const tab = el('button', `showcase-tab${idx === 0 ? ' is-active' : ''}`);
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', String(idx === 0));
+      tab.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+      tab.append(
+        el('span', 'showcase-tab-num', String(idx + 1).padStart(2, '0')),
+        el('span', 'showcase-tab-name', project.name)
+      );
+      tab.addEventListener('click', () => setHeroPreview(idx));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (idx + 1) % heroItems.length;
+          setHeroPreview(next);
+          heroPreviewTabs.children[next]?.focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (idx - 1 + heroItems.length) % heroItems.length;
+          setHeroPreview(prev);
+          heroPreviewTabs.children[prev]?.focus();
+        }
+      });
+      heroPreviewTabs.appendChild(tab);
+    });
+
+    if (heroPreviewOpen) {
+      heroPreviewOpen.addEventListener('click', () => openCaseStudy(heroItems[activeHeroIdx].id));
+    }
+    if (heroPreviewStudy) {
+      heroPreviewStudy.addEventListener('click', () => openCaseStudy(heroItems[activeHeroIdx].id));
+    }
+    setHeroPreview(0);
+  }
+
+  initHeroPreview();
+
+  // ── Render Featured 4 Flagship Web Projects (Symmetric 2x2 Grid) ────
   function renderFeaturedProjects() {
     if (!featuredGrid) return;
     featuredGrid.innerHTML = '';
 
     const featured = PROJECTS.filter((p) => p.featured);
-    featured.forEach((project, idx) => {
-      const card = el(
-        'article',
-        `featured-card${idx === 0 ? ' featured-card-lead' : ''}`
-      );
-
+    featured.forEach((project) => {
+      const card = el('article', 'featured-card');
       const media = buildProjectMedia(project, true);
       const body = el('div', 'featured-body');
 
@@ -212,23 +311,24 @@
       const subRow = el('p', 'project-cat', `${project.category} · ${project.status.toUpperCase()}`);
       const desc = el('p', 'featured-desc', project.summary);
 
-      // Engineering brief grid: Problem + Contribution
+      // Engineering brief grid: Problem + Key Features Count / Contribution
       const brief = el('dl', 'project-brief');
       const probWrap = el('div', 'brief-item');
       probWrap.append(
         el('dt', 'brief-label', 'PROBLEM'),
         el('dd', 'brief-value', project.problem)
       );
-      const contribWrap = el('div', 'brief-item');
-      contribWrap.append(
-        el('dt', 'brief-label', 'CONTRIBUTION'),
-        el('dd', 'brief-value', project.contribution)
+      const featWrap = el('div', 'brief-item');
+      const topFeature = (project.caseStudy && project.caseStudy.features && project.caseStudy.features[0]) || project.contribution;
+      featWrap.append(
+        el('dt', 'brief-label', 'KEY FEATURE'),
+        el('dd', 'brief-value', topFeature)
       );
-      brief.append(probWrap, contribWrap);
+      brief.append(probWrap, featWrap);
 
       const foot = el('div', 'featured-foot');
       foot.append(
-        buildTechList(project.tech, idx === 0 ? 7 : 5),
+        buildTechList(project.tech, 5),
         buildCardLinks(project, true)
       );
 
@@ -236,6 +336,60 @@
       card.append(body, media);
       featuredGrid.appendChild(card);
     });
+  }
+
+  // ── Render AI & Intelligent Systems Section (CAMPUS AI & TOKENTRIM) ─
+  function renderAiSystems() {
+    if (!aiSystemsGrid) return;
+    aiSystemsGrid.innerHTML = '';
+
+    const systems = AI_SYSTEM_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+    systems.forEach((project) => {
+      const card = el('article', `ai-system-card${project.image ? ' has-shot' : ' is-pending'}`);
+      const media = buildProjectMedia(project, false);
+
+      const body = el('div', 'ai-system-body');
+      const head = el('div', 'ai-system-head');
+      const idLine = el('div', 'project-header-line');
+      idLine.append(
+        el('span', 'project-num', project.number),
+        el('span', 'project-slash', '/'),
+        el('h3', 'ai-system-title', project.name)
+      );
+      const badgeText = project.image ? 'LIVE + OPEN SOURCE' : 'DOCS PENDING';
+      head.append(idLine, el('span', `ai-status-badge${project.image ? ' is-live' : ''}`, badgeText));
+
+      const tagline = el('p', 'ai-system-tagline', project.tagline);
+      const summary = el('p', 'ai-system-desc', project.summary);
+
+      // Compact architecture / capability rows (strictly verified)
+      const archList = el('ul', 'ai-arch-list');
+      (project.caseStudy.architectureSteps || []).forEach((step) => {
+        const li = el('li', 'ai-arch-row');
+        li.append(
+          el('span', 'ai-arch-stage', step.stage),
+          el('span', 'ai-arch-name', step.title),
+          el('span', 'ai-arch-detail', step.detail)
+        );
+        archList.appendChild(li);
+      });
+
+      const foot = el('div', 'featured-foot');
+      foot.append(
+        buildTechList(project.tech, 6),
+        buildCardLinks(project, true)
+      );
+
+      body.append(head, tagline, summary, archList, foot);
+      card.append(media, body);
+      aiSystemsGrid.appendChild(card);
+    });
+  }
+
+  renderAiSystems();
+
+  if (openTokentrimBtn) {
+    openTokentrimBtn.addEventListener('click', () => openCaseStudy('tokentrim'));
   }
 
   // ── Render Filterable Project Archive Grid ──────────────────────────
@@ -472,37 +626,42 @@
       visualBlock.appendChild(wrap);
     }
 
-    // Problem & Solution two-column block
+    // Problem & Objectives two-column block
     const psGrid = el('section', 'cs-two-col');
     const probCard = el('div', 'cs-panel');
     probCard.append(
-      el('h2', 'cs-section-heading', '01 / PROBLEM'),
+      el('h2', 'cs-section-heading', '01 / PROBLEM BEING ADDRESSED'),
       el('p', 'cs-body-copy', cs.problemDetail)
     );
+    const objList = Array.isArray(cs.objectives) && cs.objectives.length
+      ? cs.objectives
+      : ['Pending project objectives documentation.'];
+    psGrid.append(probCard, buildCsListSection('02 / PROJECT OBJECTIVES', objList));
+
+    // Solution & Implementation + Actual Technology Stack
+    const solStackGrid = el('section', 'cs-two-col');
     const solCard = el('div', 'cs-panel');
     solCard.append(
-      el('h2', 'cs-section-heading', '02 / SOLUTION'),
+      el('h2', 'cs-section-heading', '03 / SOLUTION & IMPLEMENTATION'),
       el('p', 'cs-body-copy', cs.solutionDetail)
     );
-    psGrid.append(probCard, solCard);
-
-    // Tech stack strip
     const stackSec = el('section', 'cs-section');
     stackSec.append(
-      el('h2', 'cs-section-heading', '03 / TECHNOLOGIES USED'),
+      el('h2', 'cs-section-heading', '04 / ACTUAL TECHNOLOGY STACK'),
       buildTechList(project.tech)
     );
+    solStackGrid.append(solCard, stackSec);
 
     // Features + Tech Decisions
     const ftGrid = el('div', 'cs-two-col');
     ftGrid.append(
-      buildCsListSection('04 / MAIN FEATURES', cs.features),
-      buildCsListSection('05 / TECHNOLOGY DECISIONS', cs.techDecisions)
+      buildCsListSection('05 / MAIN FEATURES', cs.features),
+      buildCsListSection('06 / TECHNOLOGY DECISIONS', cs.techDecisions)
     );
 
     // Architecture / Workflow diagram
     const archSec = el('section', 'cs-section');
-    archSec.appendChild(el('h2', 'cs-section-heading', '06 / ARCHITECTURE & WORKFLOW'));
+    archSec.appendChild(el('h2', 'cs-section-heading', '07 / ARCHITECTURE & WORKFLOW'));
     const stepsGrid = el('ol', 'cs-arch-grid');
     cs.architectureSteps.forEach((step) => {
       const li = el('li', 'cs-arch-step');
@@ -518,14 +677,14 @@
     // Challenges + Lessons Learned
     const clGrid = el('div', 'cs-two-col');
     clGrid.append(
-      buildCsListSection('07 / DEVELOPMENT CHALLENGES', cs.challenges),
-      buildCsListSection('08 / LESSONS LEARNED', cs.lessons)
+      buildCsListSection('08 / DEVELOPMENT CHALLENGES', cs.challenges),
+      buildCsListSection('09 / LESSONS LEARNED', cs.lessons)
     );
 
     // Honest missing information disclosure
     const noteBox = el('aside', 'cs-disclosure');
     noteBox.append(
-      el('p', 'cs-disclosure-label', 'DOCUMENTATION STATUS'),
+      el('p', 'cs-disclosure-label', '10 / DOCUMENTATION & LINK STATUS'),
       el('p', 'cs-disclosure-copy', cs.missingInfo)
     );
 
@@ -558,7 +717,7 @@
       metaBar,
       visualBlock,
       psGrid,
-      stackSec,
+      solStackGrid,
       ftGrid,
       archSec,
       clGrid,
