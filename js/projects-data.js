@@ -457,7 +457,7 @@
       index: '01',
       category: 'FRONTEND',
       title: 'Frontend Development',
-      desc: 'Building semantic, accessible, and responsive web interfaces across desktop, tablet, and mobile viewports.',
+      desc: 'Modern interfaces and responsive experiences.',
       items: [
         { name: 'React', status: 'active', icon: 'skill-react' },
         { name: 'JavaScript (ES6+)', status: 'active', icon: 'skill-javascript' },
@@ -472,7 +472,7 @@
       index: '02',
       category: 'BACKEND',
       title: 'Backend Development',
-      desc: 'Connecting frontends to structured server routes, schema validation, REST APIs, and server-side workflows.',
+      desc: 'APIs, server logic and application architecture.',
       items: [
         { name: 'Node.js', status: 'active', icon: 'skill-nodejs' },
         { name: 'Express', status: 'active', icon: 'skill-express' },
@@ -486,7 +486,7 @@
       index: '03',
       category: 'AI & ML',
       title: 'AI & Machine Learning',
-      desc: 'Integrating practical LLM APIs and grounded workflows with deterministic validation and fallbacks.',
+      desc: 'Practical AI integrations and intelligent workflows.',
       items: [
         { name: 'Gemini API', status: 'active', icon: 'skill-gemini' },
         { name: 'LLM Integration', status: 'learning', icon: 'skill-ai-llm' },
@@ -499,7 +499,7 @@
       index: '04',
       category: 'DATABASE & TOOLS',
       title: 'Database & Tools',
-      desc: 'Relational databases, cloud storage platforms, version control, and production deployment workflows.',
+      desc: 'Data management and development infrastructure.',
       items: [
         { name: 'PostgreSQL', status: 'active', icon: 'skill-postgresql' },
         { name: 'MySQL', status: 'active', icon: 'skill-mysql' },

@@ -481,7 +481,7 @@
     });
   });
 
-  // ── Render Categorized Skills (Active vs Learning, No Percentages) ──
+  // ── Render Categorized Skills (Compact Technology Chips) ────────────
   function renderSkills() {
     if (!skillsGrid) return;
     skillsGrid.innerHTML = '';
@@ -498,35 +498,38 @@
       const desc = el('p', 'skill-desc', group.desc);
 
       const list = el('ul', 'skill-list');
+      list.setAttribute('aria-label', `${group.title} technologies`);
+
       group.items.forEach((item) => {
-        const li = el('li', `skill-item skill-${item.status}`);
-        const main = el('div', 'skill-item-main');
+        const isLearning = item.status === 'learning';
+        const li = el('li', `skill-item skill-chip skill-${item.status}`);
+        li.setAttribute('data-status', item.status);
+        if (isLearning) {
+          li.setAttribute('title', 'Currently learning');
+          li.setAttribute('aria-label', `${item.name} (learning)`);
+        }
 
         if (item.icon) {
-          const iconBox = el('span', 'skill-icon-box');
-          iconBox.setAttribute('aria-hidden', 'true');
           const svgNS = 'http://www.w3.org/2000/svg';
           const svg = document.createElementNS(svgNS, 'svg');
           svg.setAttribute('class', 'skill-icon');
           svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
           svg.setAttribute('focusable', 'false');
           const use = document.createElementNS(svgNS, 'use');
           use.setAttribute('href', `#${item.icon}`);
           svg.appendChild(use);
-          iconBox.appendChild(svg);
-          main.appendChild(iconBox);
+          li.appendChild(svg);
         }
 
-        main.appendChild(el('span', 'skill-name', item.name));
+        li.appendChild(el('span', 'skill-name', item.name));
 
-        li.append(
-          main,
-          el(
-            'span',
-            `skill-status skill-status-${item.status}`,
-            item.status === 'active' ? 'ACTIVE' : 'LEARNING'
-          )
-        );
+        if (isLearning) {
+          const dot = el('span', 'skill-learning-dot');
+          dot.setAttribute('aria-hidden', 'true');
+          li.appendChild(dot);
+        }
+
         list.appendChild(li);
       });
 
