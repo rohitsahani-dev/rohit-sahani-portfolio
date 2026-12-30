@@ -3,68 +3,828 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="./favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <title>Rohit Sahani Portfolio — AI Engineer | Software Developer | Creative Builder</title>
-    <meta name="application-name" content="Rohit Sahani Portfolio" />
+    <meta name="theme-color" content="#090909" />
+    <title>Rohit Sahani — AI, Python &amp; Web Developer Portfolio</title>
     <meta name="author" content="Rohit Sahani" />
-    <meta name="description" content="Personal portfolio of Rohit Sahani — BIT student, AI engineer in progress, and software developer in Biratnagar, Nepal building practical AI-powered applications and modern web experiences." />
+    <meta
+      name="description"
+      content="Explore AI, Python, and full-stack web projects, engineering case studies, technical skills, and CV of Rohit Sahani — BIT student in Biratnagar, Nepal."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" id="canonical-url" href="./" />
+
     <meta property="og:site_name" content="Rohit Sahani Portfolio" />
-    <meta property="og:title" content="Rohit Sahani Portfolio — AI Engineer | Software Developer | Creative Builder" />
-    <meta property="og:description" content="Personal portfolio of Rohit Sahani — BIT student, AI engineer in progress, and software developer in Biratnagar, Nepal building practical AI-powered applications and modern web experiences." />
+    <meta property="og:title" content="Rohit Sahani — AI, Python &amp; Web Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore AI, Python, and full-stack web projects, engineering case studies, technical skills, and CV of Rohit Sahani — BIT student in Biratnagar, Nepal."
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:url" id="og-url" content="./" />
+    <meta property="og:locale" content="en_US" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rohit Sahani Portfolio — AI Engineer | Software Developer | Creative Builder" />
-    <meta name="twitter:description" content="Personal portfolio of Rohit Sahani — BIT student, AI engineer in progress, and software developer in Biratnagar, Nepal building practical AI-powered applications and modern web experiences." />
+    <meta name="twitter:title" content="Rohit Sahani — AI, Python &amp; Web Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Explore AI, Python, and full-stack web projects, engineering case studies, and CV of Rohit Sahani."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="icon" type="image/png" href="./assets/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "name": "Rohit Sahani Portfolio",
-        "description": "Personal portfolio of Rohit Sahani — BIT student, AI engineer in progress, and software developer in Biratnagar, Nepal.",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "Rohit Sahani",
-          "jobTitle": "AI Engineer & Software Developer",
-          "email": "mailto:rohit.sahani.dev@gmail.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Biratnagar",
-            "addressCountry": "Nepal"
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Rohit Sahani",
+            "jobTitle": "AI Developer, Python Developer & Web Developer",
+            "email": "mailto:rohit.sahani.dev@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Biratnagar",
+              "addressCountry": "NP"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Biratnagar International College"
+            },
+            "sameAs": [
+              "https://github.com/rohitsahani-dev",
+              "https://www.linkedin.com/in/rohit-sahani-3804833b6"
+            ]
           },
-          "sameAs": [
-            "https://github.com/rohitsahani-dev",
-            "https://www.linkedin.com/in/rohit-sahani-3804833b6"
-          ]
-        }
+          {
+            "@type": "WebSite",
+            "name": "Rohit Sahani Portfolio",
+            "description": "Personal engineering portfolio featuring projects, case studies, skills, education, and CV of Rohit Sahani."
+          }
+        ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-[#09090b] text-white antialiased selection:bg-[#b81d2a] selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
-    <script>
-      // Automatic fallback when GitHub Pages serves the raw repository root without a Vite build step
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          var root = document.getElementById('root');
-          if (root && root.children.length === 0) {
-            var css = document.createElement('link');
-            css.rel = 'stylesheet';
-            css.href = './public/gh-pages/app.css';
-            document.head.appendChild(css);
 
-            var js = document.createElement('script');
-            js.type = 'module';
-            js.src = './public/gh-pages/app.js';
-            document.body.appendChild(js);
-          }
-        }, 350);
-      });
-    </script>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Architectural background grid layer -->
+    <div class="site-grid-bg" aria-hidden="true"></div>
+
+    <!-- Scroll progress hairline -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         HEADER / NAVIGATION (3-ZONE CONTRACT)
+         ══════════════════════════════════════════════════════════════════ -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand" aria-label="Rohit Sahani home">
+          <img
+            src="./assets/icons/logo-mark.svg"
+            alt=""
+            width="24"
+            height="24"
+            class="brand-mark"
+          />
+          <span class="brand-name">ROHIT SAHANI</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#projects" class="nav-link" data-section="projects">Work</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          <a href="#education" class="nav-link" data-section="education">Education</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="nav-cta">
+            <span class="cta-indicator" aria-hidden="true"></span>
+            <span>LET'S TALK</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link"><span>01</span> Home</a>
+          <a href="#about" class="mobile-nav-link"><span>02</span> About</a>
+          <a href="#projects" class="mobile-nav-link"><span>03</span> Projects</a>
+          <a href="#skills" class="mobile-nav-link"><span>04</span> Skills</a>
+          <a href="#education" class="mobile-nav-link"><span>05</span> Education</a>
+          <a href="#contact" class="mobile-nav-link"><span>06</span> Contact</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <a
+            href="./assets/Rohit-Sahani-CV.pdf"
+            download="Rohit-Sahani-CV.pdf"
+            class="btn btn-secondary btn-full cv-download-trigger"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" stroke-linecap="square" />
+            </svg>
+            <span>DOWNLOAD CV</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ══════════════════════════════════════════════════════════════════
+           01 / HOME — HERO
+           ══════════════════════════════════════════════════════════════════ -->
+      <section id="home" class="section hero-section" data-section="home">
+        <div class="ambient-glow ambient-hero" aria-hidden="true"></div>
+        <div class="container hero-container">
+          <div class="hero-grid">
+            <div class="hero-copy reveal">
+              <p class="hero-role">AI Developer · Python Developer · Web Developer</p>
+              <h1 class="hero-title">
+                <span class="title-line">ENGINEERING</span>
+                <span class="title-line title-accent">THE NEXT</span>
+                <span class="title-line">DIGITAL FRONTIER<span class="title-dot">.</span></span>
+              </h1>
+
+              <p class="hero-lead">
+                BIT student and developer building practical AI-powered applications, Python workflows, and responsive web experiences.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#projects" class="btn btn-bracket-primary">
+                  <span>EXPLORE MY WORK</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href="./assets/Rohit-Sahani-CV.pdf"
+                  download="Rohit-Sahani-CV.pdf"
+                  class="btn btn-bracket-secondary cv-download-trigger"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14" stroke-linecap="square" />
+                  </svg>
+                  <span>DOWNLOAD CV</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-visual reveal reveal-delay-1">
+              <span class="hero-vertical-note" aria-hidden="true">THINK. BUILD. EVOLVE.</span>
+              <div class="glass-frame hero-glass-frame">
+                <img
+                  src="./assets/images/hero-glass-cube.jpg"
+                  alt="Isometric translucent glass cube with glowing lime wireframe nodes"
+                  class="glass-artwork"
+                  width="480"
+                  height="480"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-meta-bar">
+            <div class="hero-meta-left">
+              <span>BASED IN NEPAL</span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <span>AI &amp; WEB DEVELOPMENT</span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <span>PYTHON · JAVASCRIPT · AI</span>
+            </div>
+            <a href="#about" class="hero-scroll-link">
+              <span>SCROLL TO EXPLORE</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════
+           02 / ABOUT ME
+           ══════════════════════════════════════════════════════════════════ -->
+      <section id="about" class="section about-section" data-section="about">
+        <div class="container">
+          <header class="section-header reveal">
+            <p class="section-kicker">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              <span>02 / ABOUT ME</span>
+            </p>
+            <h2 class="section-title">
+              NOT JUST WRITING CODE.<br />
+              <span class="title-accent">BUILDING</span> WHAT'S NEXT.
+            </h2>
+          </header>
+
+          <div class="about-frame reveal reveal-delay-1">
+            <!-- Portrait column -->
+            <div class="about-portrait-col">
+              <figure class="portrait-card">
+                <span class="portrait-tag" aria-hidden="true">RS // 02</span>
+                <img
+                  src="./assets/images/rohit-portrait.jpg"
+                  alt="Portrait of Rohit Sahani"
+                  class="portrait-img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+
+            <!-- Bio column -->
+            <div class="about-bio-col">
+              <p class="about-statement">
+                I'm Rohit — a developer fascinated by the intersection of artificial intelligence, engineering, and creative problem-solving.
+              </p>
+              <p class="about-body">
+                Currently pursuing my Bachelor's in Information Technology at Biratnagar International College, I focus on building web applications, API-connected interfaces, and practical AI tools that turn ideas into usable digital products.
+              </p>
+
+              <div class="about-cv-row">
+                <a
+                  href="./assets/Rohit-Sahani-CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cv-inline-link cv-download-trigger"
+                >
+                  <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19.5h14" stroke-linecap="square" />
+                  </svg>
+                  <span>VIEW / DOWNLOAD MY CV</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <span class="about-bracket-tag">[ 02 // CREATIVE ENGINEERING ]</span>
+              </div>
+            </div>
+
+            <!-- Metadata column -->
+            <aside class="about-meta-col" aria-label="Developer summary">
+              <div class="meta-block">
+                <h3 class="meta-label">CURRENT FOCUS</h3>
+                <ul class="meta-list">
+                  <li>Artificial Intelligence</li>
+                  <li>Python Development</li>
+                  <li>Full-Stack Web Engineering</li>
+                </ul>
+              </div>
+              <div class="meta-block">
+                <h3 class="meta-label">BASED IN</h3>
+                <p class="meta-value">Biratnagar, Nepal</p>
+              </div>
+              <div class="meta-block">
+                <h3 class="meta-label">MINDSET</h3>
+                <p class="meta-value">Learn. Experiment. Build. Improve.</p>
+              </div>
+            </aside>
+
+            <!-- Bottom principles strip across bio + meta columns -->
+            <div class="about-principles">
+              <div class="principle-item">
+                <span class="principle-num">01</span>
+                <span class="principle-sep">—</span>
+                <span>CURIOUS MIND</span>
+              </div>
+              <div class="principle-item">
+                <span class="principle-num">02</span>
+                <span class="principle-sep">—</span>
+                <span>CONTINUOUS LEARNING</span>
+              </div>
+              <div class="principle-item">
+                <span class="principle-num">03</span>
+                <span class="principle-sep">—</span>
+                <span>BUILDING REAL PRODUCTS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════
+           03 / SELECTED WORK (PROJECTS)
+           ══════════════════════════════════════════════════════════════════ -->
+      <section id="projects" class="section projects-section" data-section="projects">
+        <div class="container">
+          <header class="section-header section-header-split reveal">
+            <div>
+              <p class="section-kicker">
+                <span class="kicker-rule" aria-hidden="true"></span>
+                <span>03 / SELECTED WORK</span>
+              </p>
+              <h2 class="section-title">
+                IDEAS INTO<br />
+                <span class="title-accent">REALITY.</span>
+              </h2>
+              <p class="section-lead">
+                Three flagship projects featured prominently, followed by the complete filterable engineering index with dedicated case studies.
+              </p>
+            </div>
+
+            <div class="section-meta-badge">
+              <span>03 FEATURED · 07 TOTAL</span>
+            </div>
+          </header>
+
+          <!-- Featured 3 Flagship Projects -->
+          <div class="featured-block reveal">
+            <div class="subsection-bar">
+              <p class="subsection-label">FEATURED ENGINEERING HIGHLIGHTS</p>
+              <span class="subsection-note">SELECT ANY PROJECT FOR FULL CASE STUDY ↗</span>
+            </div>
+            <div class="featured-grid" id="featured-projects-grid">
+              <!-- Populated from js/projects-data.js -->
+            </div>
+          </div>
+
+          <!-- Filterable Project Index -->
+          <div class="archive-block reveal">
+            <div class="archive-toolbar">
+              <div class="subsection-bar-left">
+                <p class="subsection-label">PROJECT INDEX &amp; ARCHIVE</p>
+                <p class="projects-count" id="projects-count" aria-live="polite">
+                  <span class="cta-indicator" aria-hidden="true"></span>
+                  <span>04 MORE PROJECTS</span>
+                </p>
+              </div>
+
+              <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+                <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="remaining">
+                  More (4)
+                </button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="all">
+                  All (7)
+                </button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="live">
+                  Live Web (6)
+                </button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="opensource">
+                  Open Source (3)
+                </button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="ai">
+                  AI &amp; Systems (3)
+                </button>
+              </div>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+              <!-- Populated cleanly from verified project data in js/projects-data.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════
+           04 / TECHNICAL SKILLS
+           ══════════════════════════════════════════════════════════════════ -->
+      <section id="skills" class="section skills-section" data-section="skills">
+        <div class="container">
+          <header class="section-header section-header-split reveal">
+            <div>
+              <p class="section-kicker">
+                <span class="kicker-rule" aria-hidden="true"></span>
+                <span>04 / TECHNICAL SKILLS</span>
+              </p>
+              <h2 class="section-title">
+                TOOLS &amp;<br />
+                <span class="title-accent">CAPABILITIES.</span>
+              </h2>
+              <p class="section-lead">
+                Grouped by discipline with no arbitrary percentage scores — clearly separating tools I actively use from technologies I am deepening.
+              </p>
+            </div>
+            <div class="skills-legend" aria-label="Skill status legend">
+              <span class="legend-item">
+                <span class="legend-mark legend-mark-active" aria-hidden="true"></span>
+                ACTIVE USE
+              </span>
+              <span class="legend-item">
+                <span class="legend-mark legend-mark-learning" aria-hidden="true"></span>
+                LEARNING
+              </span>
+            </div>
+          </header>
+
+          <div class="skills-grid reveal reveal-delay-1" id="skills-grid">
+            <!-- Populated cleanly from verified CV & repository stack in js/projects-data.js -->
+          </div>
+
+          <div class="skills-footer-strip">
+            <span>SOURCE: VERIFIED CV &amp; PUBLIC GITHUB REPOSITORIES</span>
+            <span>04 // NO PERCENTAGE BARS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════
+           05 / EDUCATION
+           ══════════════════════════════════════════════════════════════════ -->
+      <section id="education" class="section education-section" data-section="education">
+        <div class="container">
+          <header class="section-header reveal">
+            <p class="section-kicker">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              <span>05 / EDUCATION</span>
+            </p>
+            <h2 class="section-title">
+              WHERE THE <span class="title-accent">JOURNEY</span> BEGINS.
+            </h2>
+            <p class="section-lead">
+              Building knowledge, developing skills, and continuously exploring the world of technology.
+            </p>
+          </header>
+
+          <div class="education-frame reveal reveal-delay-1">
+            <div class="edu-visual-col">
+              <span class="edu-bg-number" aria-hidden="true">05</span>
+              <div class="glass-frame edu-glass-frame">
+                <img
+                  src="./assets/images/edu-glass-structure.jpg"
+                  alt="Isometric translucent glass architectural structure representing academic foundations"
+                  class="glass-artwork"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <p class="edu-visual-caption">STRUCTURE // FOUNDATIONS // ACADEMIA</p>
+            </div>
+
+            <div class="edu-details-col">
+              <p class="edu-status">
+                <span class="cta-indicator" aria-hidden="true"></span>
+                <span>CURRENT STATUS: ACTIVE</span>
+              </p>
+
+              <h3 class="edu-institution">
+                BIRATNAGAR INTERNATIONAL <br />COLLEGE (BIC)
+              </h3>
+              <p class="edu-degree">Bachelor's in Information Technology (BIT)</p>
+
+              <div class="edu-meta-grid">
+                <div>
+                  <span class="meta-label">LOCATION</span>
+                  <p class="meta-value">Biratnagar, Nepal</p>
+                </div>
+                <div>
+                  <span class="meta-label">STATUS</span>
+                  <p class="meta-value">Currently Pursuing</p>
+                </div>
+              </div>
+
+              <div class="edu-timeline" aria-label="Academic status indicator">
+                <div class="edu-timeline-labels">
+                  <span>UNDERGRADUATE DEGREE</span>
+                  <span>IN PROGRESS</span>
+                </div>
+                <div class="edu-progress-track">
+                  <div class="edu-progress-fill">
+                    <span class="edu-progress-node" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="edu-focus">
+                FOUNDATIONAL STUDIES IN COMPUTER SCIENCE, SOFTWARE ENGINEERING, DATABASES, AND WEB TECHNOLOGIES.
+              </p>
+            </div>
+          </div>
+
+          <div class="section-bottom-strip">
+            <div class="strip-group">
+              <span>ACADEMIC FRAMEWORK</span>
+              <span>UNDERGRADUATE STUDIES</span>
+              <span>BIRATNAGAR, NEPAL</span>
+            </div>
+            <span>05 // PERSISTENT GROWTH</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════════
+           06 / CONTACT
+           ══════════════════════════════════════════════════════════════════ -->
+      <section id="contact" class="section contact-section" data-section="contact">
+        <div class="ambient-glow ambient-contact" aria-hidden="true"></div>
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info reveal">
+              <p class="section-kicker">
+                <span class="kicker-rule" aria-hidden="true"></span>
+                <span>06 / LET'S CONNECT</span>
+              </p>
+
+              <div class="contact-headline-row">
+                <h2 class="section-title contact-title">
+                  HAVE A<br />
+                  PROJECT IN<br />
+                  <span class="title-accent">MIND?</span>
+                </h2>
+                <div class="contact-node-wrap" aria-hidden="true">
+                  <img
+                    src="./assets/images/contact-glass-node.jpg"
+                    alt=""
+                    class="glass-artwork"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <p class="section-lead">
+                Have an interesting idea, collaboration, or opportunity? Let's create something meaningful together.
+              </p>
+
+              <div class="contact-meta-list">
+                <div class="contact-meta-item">
+                  <span class="meta-label">EMAIL</span>
+                  <div class="email-copy-row">
+                    <a href="mailto:rohit.sahani.dev@gmail.com" class="contact-email-link">
+                      rohit.sahani.dev@gmail.com
+                    </a>
+                    <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address">
+                      COPY
+                    </button>
+                  </div>
+                </div>
+
+                <div class="contact-meta-item">
+                  <span class="meta-label">LOCATION</span>
+                  <p class="meta-value">Biratnagar, Nepal</p>
+                </div>
+
+                <div class="contact-meta-item">
+                  <span class="meta-label">AVAILABILITY</span>
+                  <p class="meta-value">Open to internships, part-time, full-time opportunities, and collaborations.</p>
+                </div>
+
+                <div class="contact-meta-item">
+                  <span class="meta-label">SOCIAL LINKS</span>
+                  <div class="social-links-row">
+                    <a
+                      href="https://github.com/rohitsahani-dev"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-link"
+                    >
+                      GitHub <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/rohit-sahani-3804833b6"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-link"
+                    >
+                      LinkedIn <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-panel reveal reveal-delay-1">
+              <form id="contact-form" novalidate>
+                <div class="form-field">
+                  <label for="contact-name" class="field-label">YOUR NAME</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    placeholder="[ Enter your name ]"
+                    autocomplete="name"
+                    required
+                  />
+                  <p class="field-error" id="error-name" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email" class="field-label">YOUR EMAIL</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    placeholder="[ Enter your email address ]"
+                    autocomplete="email"
+                    required
+                  />
+                  <p class="field-error" id="error-email" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-subject" class="field-label">SUBJECT</label>
+                  <input
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    placeholder="[ What are we building? ]"
+                    required
+                  />
+                  <p class="field-error" id="error-subject" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message" class="field-label">YOUR MESSAGE</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    placeholder="[ Tell me about your project, ideas, or goals... ]"
+                    required
+                  ></textarea>
+                  <p class="field-error" id="error-message" role="alert"></p>
+                </div>
+
+                <button type="submit" class="btn btn-lime-submit">
+                  <span>SEND MESSAGE</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+
+                <p class="form-note">
+                  Opens your email app with this message pre-filled so it sends directly to rohit.sahani.dev@gmail.com.
+                </p>
+              </form>
+
+              <div class="form-dispatch-panel" id="form-dispatch-panel" hidden>
+                <p class="dispatch-kicker">READY TO SEND DIRECTLY</p>
+                <h3 class="dispatch-title">Your email draft is prepared.</h3>
+                <p class="dispatch-copy">
+                  Because this is a static site with no backend mail server, click below to send your message straight from your email app or Gmail.
+                </p>
+                <div class="dispatch-actions">
+                  <a id="dispatch-gmail-link" href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-lime-submit">
+                    <span>OPEN IN GMAIL</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a id="dispatch-mailto-link" href="mailto:rohit.sahani.dev@gmail.com" class="btn btn-bracket-secondary">
+                    <span>OPEN MAIL APP</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button type="button" id="dispatch-copy-btn" class="btn btn-bracket-secondary">
+                    <span>COPY MESSAGE</span>
+                  </button>
+                </div>
+                <button type="button" id="dispatch-reset-btn" class="dispatch-reset-link">
+                  ← Edit message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         07 / FINAL FOOTER
+         ══════════════════════════════════════════════════════════════════ -->
+    <footer class="site-footer" id="footer">
+      <div class="ambient-glow ambient-footer" aria-hidden="true"></div>
+      <div class="container">
+        <div class="footer-top-meta">
+          <div class="footer-kicker">
+            <span>07 / FINAL FOOTER</span>
+            <span class="footer-kicker-bar" aria-hidden="true"></span>
+          </div>
+          <span class="footer-end-tag">RS // <span id="footer-year-top">2026</span> // END OF FILE</span>
+        </div>
+
+        <div class="footer-main">
+          <div class="footer-cta-block reveal">
+            <h2 class="footer-display">
+              THANKS<br />
+              FOR<br />
+              <span class="title-accent">SCROLLING.</span>
+            </h2>
+            <p class="footer-subtitle">Have an idea? Let's turn it into something real.</p>
+            <a href="#contact" class="footer-talk-link">
+              <span>LET'S TALK</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="footer-nav-columns reveal reveal-delay-1">
+            <div class="footer-col">
+              <h3 class="footer-col-title">EXPLORE</h3>
+              <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-col-title">CONNECT</h3>
+              <ul>
+                <li>
+                  <a href="https://github.com/rohitsahani-dev" target="_blank" rel="noopener noreferrer">
+                    GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/in/rohit-sahani-3804833b6" target="_blank" rel="noopener noreferrer">
+                    LinkedIn <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:rohit.sahani.dev@gmail.com">
+                    Email <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="./assets/Rohit-Sahani-CV.pdf" download="Rohit-Sahani-CV.pdf" class="cv-download-trigger">
+                    Download CV <span aria-hidden="true">↓</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-col-title">LOCATION</h3>
+              <p class="footer-location">Biratnagar, Nepal</p>
+              <p class="footer-availability">Available for opportunities</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <a href="#home" class="footer-brand">
+            <img src="./assets/icons/logo-mark.svg" alt="" width="20" height="20" />
+            <span>— ROHIT SAHANI</span>
+          </a>
+
+          <p class="footer-tagline">DESIGNED &amp; BUILT WITH CURIOSITY.</p>
+
+          <div class="footer-right">
+            <span class="footer-copy">© <span id="footer-year">2026</span> ROHIT SAHANI</span>
+            <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+              <span>BACK TO TOP</span>
+              <span aria-hidden="true">↑</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         DEDICATED PROJECT CASE STUDY VIEW (HASH-ROUTED: #case-study/<id>)
+         ══════════════════════════════════════════════════════════════════ -->
+    <article
+      class="case-study-overlay"
+      id="case-study-view"
+      role="region"
+      aria-labelledby="cs-title"
+      hidden
+    >
+      <div class="case-study-topbar">
+        <div class="container case-study-topbar-inner">
+          <button type="button" class="cs-back-btn" id="cs-back-btn">
+            <span aria-hidden="true">←</span>
+            <span>BACK TO WORK</span>
+          </button>
+
+          <p class="cs-topbar-id" id="cs-topbar-id">CASE STUDY // 01</p>
+
+          <div class="cs-pager">
+            <button type="button" class="modal-icon-btn" id="cs-prev-btn" aria-label="Previous case study">←</button>
+            <button type="button" class="modal-icon-btn" id="cs-next-btn" aria-label="Next case study">→</button>
+            <button type="button" class="modal-icon-btn" id="cs-close-btn" aria-label="Close case study">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container case-study-body" id="case-study-content">
+        <!-- Populated dynamically from js/projects-data.js -->
+      </div>
+    </article>
+
+    <!-- Subtle inline toast for copy / CV download confirmation -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./js/projects-data.js"></script>
+    <script src="./js/script.js"></script>
   </body>
 </html>
